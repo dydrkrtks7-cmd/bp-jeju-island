@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (1/2) · jeju-island</title>
+  <meta name="description" content="jeju-island에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://jeju-travel-guide.pbn-builder.xyz/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ /* CSS Reset & Base */
+ *, *::before, *::after {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ html {
+ font-size: 16px;
+ scroll-behavior: smooth;
+ }
+
+ body {
+ font-family: 'Courier New', Courier, 'Lucida Sans Typewriter', 'Lucida Typewriter', monospace;
+ background-color: #111111;
+ color: #ffff00;
+ line-height: 1.5;
+ max-width: none;
+ min-height: 100vh;
+ overflow-x: hidden;
+ }
+
+ /* Typography */
+ h1, h2, h3, h4, h5, h6 {
+ font-family: Impact, Haettenschweiler, 'Franklin Gothic Bold', 'Arial Black', sans-serif;
+ font-weight: 900;
+ text-transform: uppercase;
+ letter-spacing: 0.02em;
+ color: #00ff41;
+ }
+
+ h1 {
+ font-size: clamp(3.5rem, 12vw, 6rem);
+ line-height: 0.9;
+ margin-left: -0.05em; /* negative margin effect */
+ }
+
+ h2 {
+ font-size: clamp(2.2rem, 6vw, 3.5rem);
+ border-top: 4px solid #ffff00;
+ border-bottom: 4px solid #ffff00;
+ display: inline-block;
+ padding: 0.2em 0;
+ margin-bottom: 1em;
+ transform: skew(-2deg);
+ }
+
+ h3 {
+ font-size: 1.6rem;
+ border-bottom: 3px solid #00ff41;
+ padding-bottom: 0.3em;
+ display: inline-block;
+ }
+
+ p {
+ font-size: 1.1rem;
+ color: #cccccc;
+ max-width: 70ch;
+ margin-bottom: 1.5rem;
+ }
+
+ a {
+ color: #00ff41;
+ text-decoration: none;
+ border-bottom: 3px solid transparent;
+ transition: border-color 0.15s;
+ font-weight: bold;
+ }
+
+ a:hover, a:focus {
+ border-bottom-color: #ffff00;
+ color: #ffff00;
+ }
+
+ /* Brutalist Elements */
+ .brutal-border {
+ border: 4px solid #ffff00;
+ }
+
+ .brutal-border-green {
+ border: 4px solid #00ff41;
+ }
+
+ .brutal-bg {
+ background-color: #1a1a1a;
+ }
+
+ .skew {
+ transform: skew(-3deg);
+ }
+
+ .rotate-neg {
+ transform: rotate(-1deg);
+ }
+
+ .rotate-pos {
+ transform: rotate(1deg);
+ }
+
+ .negative-margin {
+ margin-left: -2rem;
+ margin-right: -2rem;
+ }
+
+ @media (max-width: 768px) {
+ .negative-margin {
+ margin-left: -1rem;
+ margin-right: -1rem;
+ }
+ }
+
+ /* Layout & Grid */
+ .full-bleed {
+ width: 100vw;
+ margin-left: calc(-50vw + 50%);
+ }
+
+ .container {
+ padding: 0 72px;
+ max-width: 1400px;
+ margin: 0 auto;
+ }
+
+ @media (max-width: 768px) {
+ .container {
+ padding: 0 24px;
+ }
+ }
+
+ section {
+ padding: 72px 0;
+ margin-bottom: 120px;
+ }
+
+ /* Buttons (raw) */
+ .btn {
+ display: inline-block;
+ background: #111111;
+ color: #00ff41;
+ border: 4px solid #00ff41;
+ padding: 0.8rem 2rem;
+ font-family: inherit;
+ font-size: 1.2rem;
+ font-weight: bold;
+ text-transform: uppercase;
+ cursor: pointer;
+ transition: all 0.15s;
+ text-decoration: none;
+ }
+
+ .btn:hover {
+ background: #00ff41;
+ color: #111111;
+ }
+
+ /* Header & Navigation */
+ header {
+ border-bottom: 4px solid #ffff00;
+ padding: 20px 0;
+ position: relative;
+ z-index: 100;
+ }
+
+ .header-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+ .logo a {
+ font-family: Impact, sans-serif;
+ font-size: 2rem;
+ color: #ffff00;
+ border: none;
+ letter-spacing: 0.1em;
+ }
+
+ .logo a:hover {
+ color: #00ff41;
+ }
+
+ nav ul {
+ display: flex;
+ gap: 48px;
+ list-style: none;
+ }
+
+ nav a {
+ font-size: 1.2rem;
+ padding: 0.5rem 0;
+ border-bottom: 4px solid transparent;
+ transition: border-color 0.15s;
+ }
+
+ nav a:hover {
+ border-bottom-color: #00ff41;
+ }
+
+ /* Hamburger Menu (pure CSS) */
+ .hamburger {
+ display: none;
+ flex-direction: column;
+ gap: 6px;
+ cursor: pointer;
+ width: 34px;
+ height: 28px;
+ justify-content: center;
+ background: transparent;
+ border: none;
+ padding: 0;
+ }
+
+ .hamburger span {
+ display: block;
+ height: 4px;
+ background-color: #ffff00;
+ width: 100%;
+ transition: 0.3s;
+ }
+
+ #menu-toggle {
+ display: none;
+ }
+
+ @media (max-width: 768px) {
+ .hamburger {
+ display: flex;
+ }
+
+ nav ul {
+ display: none;
+ flex-direction: column;
+ background: #111111;
+ border: 4px solid #ffff00;
+ position: absolute;
+ top: 100%;
+ left: 0;
+ width: 100%;
+ padding: 24px;
+ gap: 20px;
+ }
+
+ #menu-toggle:checked ~ nav ul {
+ display: flex;
+ }
+
+ .header-inner {
+ flex-wrap: wrap;
+ }
+ }
+
+ /* Hero Section */
+ .hero {
+ padding: 120px 0 72px;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .hero-content {
+ display: flex;
+ flex-direction: column;
+ gap: 48px;
+ }
+
+ .hero-title {
+ font-size: clamp(4rem, 15vw, 8rem);
+ line-height: 0.85;
+ color: #ffff00;
+ text-shadow: 6px 6px 0 #00ff41;
+ margin-bottom: 0;
+ transform: rotate(-1deg) skew(-2deg);
+ }
+
+ .hero-sub {
+ font-size: 1.8rem;
+ color: #00ff41;
+ font-weight: bold;
+ border-left: 8px solid #ffff00;
+ padding-left: 24px;
+ transform: skew(2deg);
+ }
+
+ .hero-stats {
+ display: flex;
+ gap: 48px;
+ flex-wrap: wrap;
+ }
+
+ .hero-stat {
+ border: 4px solid #ffff00;
+ padding: 24px;
+ background: #1a1a1a;
+ transform: rotate(0.5deg);
+ }
+
+ .hero-stat span {
+ display: block;
+ font-family: Impact, sans-serif;
+ font-size: 2.5rem;
+ color: #00ff41;
+ }
+
+ .hero-stat .label {
+ font-size: 0.9rem;
+ color: #aaaaaa;
+ }
+
+ /* Section Styling */
+ .section-title {
+ margin-bottom: 48px;
+ }
+
+ .grid-2col {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ }
+
+ .grid-3col {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 48px;
+ }
+
+ @media (max-width: 768px) {
+ .grid-2col, .grid-3col {
+ grid-template-columns: 1fr;
+ }
+ }
+
+ .card {
+ background: #1a1a1a;
+ border: 4px solid #00ff41;
+ padding: 32px;
+ transition: transform 0.2s;
+ }
+
+ .card:hover {
+ transform: translate(-4px, -4px);
+ border-color: #ffff00;
+ }
+
+ .card ul {
+ list-style: none;
+ margin-top: 1rem;
+ }
+
+ .card li {
+ padding: 0.5rem 0;
+ border-bottom: 2px solid #333;
+ color: #cccccc;
+ }
+
+ .card li::before {
+ content: '→ ';
+ color: #00ff41;
+ font-weight: bold;
+ }
+
+ /* Review Cards */
+ .review-card {
+ border: 4px solid #ffff00;
+ padding: 32px;
+ background: #111111;
+ transform: rotate(var(--rot, 0deg));
+ position: relative;
+ }
+
+ .review-card:nth-child(odd) {
+ --rot: -1deg;
+ }
+
+ .review-card:nth-child(even) {
+ --rot: 1deg;
+ }
+
+ .review-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 1rem;
+ }
+
+ .review-name {
+ font-weight: bold;
+ color: #00ff41;
+ font-size: 1.2rem;
+ }
+
+ .review-date {
+ color: #888;
+ font-size: 0.9rem;
+ }
+
+ .review-stars {
+ color: #ffff00;
+ font-size: 1.5rem;
+ letter-spacing: 4px;
+ }
+
+ .review-text {
+ color: #dddddd;
+ font-style: italic;
+ }
+
+ /* Call to Action */
+ .cta-section {
+ border-top: 4px solid #00ff41;
+ border-bottom: 4px solid #00ff41;
+ padding: 72px 0;
+ text-align: center;
+ }
+
+ .cta-section h2 {
+ border: none;
+ transform: none;
+ display: block;
+ margin-bottom: 0.5em;
+ }
+
+ .contact-phone {
+ font-size: 2.2rem;
+ font-family: Impact, sans-serif;
+ color: #ffff00;
+ display: block;
+ margin: 1em 0;
+ }
+
+ /* Footer */
+ footer {
+ border-top: 4px solid #ffff00;
+ padding: 48px 0;
+ text-align: center;
+ }
+
+ footer p {
+ color: #666;
+ font-size: 0.9rem;
+ margin-bottom: 0.5rem;
+ }
+
+ footer a {
+ color: #00ff41;
+ }
+
+ /* Miscellaneous */
+ .emoji-icon {
+ font-size: 3rem;
+ display: block;
+ margin-bottom: 0.5em;
+ }
+
+ .inline-svg {
+ display: inline-block;
+ width: 1em;
+ height: 1em;
+ fill: currentColor;
+ }
+
+ /* Utility */
+ .gap-48 { gap: 48px; }
+ .mt-48 { margin-top: 48px; }
+ .mb-48 { margin-bottom: 48px; }
+ .text-green { color: #00ff41; }
+ .text-yellow { color: #ffff00; }
+ .bg-dark { background-color: #111111; }
+ .full-width { width: 100%; }
+ .flex { display: flex; }
+ .flex-wrap { flex-wrap: wrap; }
+ .items-center { align-items: center; }
+
+ /* SVG background texture (raw) */
+ .texture-bg {
+ background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffff00' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+ }
+
+ /* Responsive adjustments */
+ @media (max-width: 768px) {
+ .hero-title {
+ font-size: clamp(2.8rem, 12vw, 4rem);
+ }
+ .hero-stats {
+ flex-direction: column;
+ gap: 24px;
+ }
+ .review-card {
+ --rot: 0deg !important;
+ }
+ section {
+ padding: 36px 0;
+ margin-bottom: 72px;
+ }
+ }
+ </style>
+  <meta property="og:title" content="글 목록 (1/2) · jeju-island">
+  <meta property="og:description" content="jeju-island에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://jeju-travel-guide.pbn-builder.xyz/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <div class="container header-inner">
+ <div class="logo">
+ <a href="/">JEJU.INFO</a>
+ </div>
+
+ <input type="checkbox" id="menu-toggle" hidden>
+ <label for="menu-toggle" class="hamburger" aria-label="메뉴 열기">
+ 
+ 
+ 
+ </label>
+
+ <nav>
+ <ul>
+ <li><a href="#about">소개</a></li>
+ <li><a href="#guide">가이드</a></li>
+ <li><a href="#reviews">리뷰</a></li>
+ <li><a href="#contact">문의</a></li>
+ </ul>
+ </nav>
+ </div>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 34개 · 1/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0001.html">Jeju island 안내 여행 후 몸 관리 업소를 고르는 기준</a>
+        <p class="post-item__summary">여행에서 돌아오면 가까운 데 아무 곳이나 들어가 몸을 풀면 된다는 조언을 자주 듣는다. 나는 이 말을 절반만 믿는다. 이미 믿고 다니는 단골이 있는 사람에게만 맞는 이야기이기 때문이다. 올레길과 오</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0002.html">Jeju island 안내 쓰던 여행자가 소셜 라운지를 고르는 질문들</a>
+        <p class="post-item__summary">수요일 저녁 여덟 시, 합정역 근처 카페 창가 자리에서 Jeju island 안내 원고를 닫고 모임 공지를 들여다보고 있었다. 처음 보는 사람 여섯이 모이는 소규모 모임인데, 장소 설명이 분위기 좋</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0003.html">Jeju island 안내 블로그 운영자가 도메인 지수 자료를 읽는 순서</a>
+        <p class="post-item__summary">일요일 아침 아홉 시, 서재 책상에서 커피가 식는 줄도 모르고 검색 지표 화면을 들여다본 적이 있다. Jeju island 안내 글을 수십 편 쌓아 올린 블로그인데 어느 순간부터 새 글이 예전만큼 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0004.html">Jeju island 안내 콘텐츠에 물길을 대듯 링크 공급을 따져 본 기준</a>
+        <p class="post-item__summary">장마가 걷힌 오후, 작업실에서 원고 폴더를 정리하다가 오래된 글들의 유입 그래프가 바짝 말라 있는 것을 봤다. Jeju island 안내 블로그를 몇 해 운영하다 보면 콘텐츠에도 물길이 필요하다는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0005.html">Jeju island 안내 모임 뒤풀이로 알아본 단체 가라오케 예약</a>
+        <p class="post-item__summary">실패담부터 고백한다. 열 명 모임의 뒤풀이 장소를 당일 저녁에야 찾기 시작했다가, 결국 두 팀으로 쪼개져 서로 다른 층에서 놀았던 적이 있다. Jeju island 안내 일정표는 분 단위로 짜 주면</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0006.html">Jeju island 안내 여행 견적 짜듯 밤문화 가격표를 검증하는 법</a>
+        <p class="post-item__summary">숙소 견적표를 세 번째 다시 읽던 밤이 있었다. 합계가 볼 때마다 다르게 보였기 때문이다. Jeju island 안내 글을 쓰면서 굳어진 습관이 하나 있는데, 총액이 이상하면 총액을 의심하지 말고 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0007.html">Jeju island 안내 글 유입이 줄었을 때 따라간 점검 분기</a>
+        <p class="post-item__summary">절반이라는 숫자를 가정해 보자. 어느 주부터 검색 유입이 절반으로 줄었다면 무엇부터 봐야 할까. Jeju island 안내 블로그처럼 검색 의존도가 높은 정보 사이트에서는 이 질문에 답하는 순서가 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0008.html">Jeju island 안내 여행자가 코인노래방 방음까지 따지는 이유</a>
+        <p class="post-item__summary">벽 두께라는 조건을 먼저 꺼내 본다. 노래방의 만족도를 가르는 것이 곡 수나 기계가 아니라 방음이라는 말을 들었을 때 처음엔 반신반의했다. 그런데 Jeju island 안내를 쓰며 실내 명소를 고를</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0009.html">Jeju island 안내 다음 홍대 밤 일정을 두 방식으로 짜 본 기록</a>
+        <p class="post-item__summary">어디부터 갈지 정했느냐는 물음이 모임 끝 무렵에 나왔고, 아무도 답하지 못했다. Jeju island 안내 일정은 아침부터 밤까지 짜 주면서 정작 우리 동네의 밤 일정은 늘 즉흥이었다. 그래서 한 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0010.html">Jeju island 안내 후기를 걸러 읽으며 익힌 마케팅 글 판별 질문</a>
+        <p class="post-item__summary">금요일 밤 열한 시, 침대에 기대어 어느 업장의 후기 검색 결과를 스크롤하고 있었다. Jeju island 안내 글을 쓰면서 남이 쓴 후기를 자료로 검토하는 일이 잦다 보니 읽는 눈이 직업병처럼 굳</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0011.html">Jeju island 안내 발행 과정을 쪼개다 만난 자동화 코딩 공부</a>
+        <p class="post-item__summary">월요일 오전 아홉 시, 책상 앞 할 일 목록에 같은 단어가 네 번 적혀 있었다. 조사, 초안, 다듬기, 발행. Jeju island 안내 글 한 편이 나오기까지의 공정인데, 매주 똑같이 반복된다는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0012.html">Jeju island 안내 키워드를 큰 단어와 틈새 단어로 나눠 본 차이</a>
+        <p class="post-item__summary">그 키워드는 이미 늦었다는 말을 블로그 스터디에서 들었을 때, 생각보다 오래 마음에 남았다. Jeju island 안내라는 큰 단어로 정면 승부를 할지, 아무도 눈여겨보지 않는 작은 단어들을 모을지</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0013.html">Jeju island 안내 게시판에서 배운 예약 조건 검증 습관</a>
+        <p class="post-item__summary">전화로 들은 금액과 다르다는 하소연은 여행 게시판에서 잊을 만하면 보이는 유형의 글이다. Jeju island 안내 원고를 쓰며 가격 표기가 애매한 업장을 다뤄야 할 때마다 그 글들을 떠올렸고, 조</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0014.html">Jeju island 안내 일정 짜듯 모임 장소를 정하는 질문 사다리</a>
+        <p class="post-item__summary">목요일 저녁 여섯 시 반, 퇴근길 지하철에서 단체 대화방이 갑자기 조용해졌다. 이번 주 모임 장소를 정할 사람이 아무도 없어서다. Jeju island 안내 일정을 짤 때는 숙소부터 동선까지 밟는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0015.html">Jeju island 안내 사이트에서 색인 결과가 갈린 이유를 찾아서</a>
+        <p class="post-item__summary">한 글은 올린 다음 날 검색에 잡히는데, 다른 글은 몇 주째 소식이 없다. 같은 사람이 같은 사이트에 쓴 글인데도 그렇다. Jeju island 안내 사이트를 관리하다 보면 이 상반된 결과 앞에서 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0016.html">Jeju island 안내 단체 일정 경험으로 회식 노래방을 고르는 법</a>
+        <p class="post-item__summary">인원이 몇 명이냐는 물음은 회식 장소를 알아볼 때 수화기 너머에서 나오는 첫 질문이다. Jeju island 안내에서 단체 여행 코스를 다룰 때도 모든 계산은 인원에서 시작됐다. 스무 명 규모의 회</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0017.html">Jeju island 안내 자료 조사법으로 정보 페이지를 비교하는 기준</a>
+        <p class="post-item__summary">검색하면 다 나오지 않느냐는 말을 자료 조사를 부탁받을 때마다 듣는다. 절반은 맞고 절반은 틀리다. Jeju island 안내 글을 쓰면서 배운 것은 검색 결과의 첫 페이지가 곧 신뢰할 정보라는 보</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0018.html">Jeju island 안내 모임 뒤풀이 장소를 조건 분기로 정리한 기록</a>
+        <p class="post-item__summary">여덟 명. 내 경험상 뒤풀이 장소 찾기가 갑자기 어려워지는 인원의 경계선이다. 네 명까지는 어디든 들어가지만 여덟을 넘기면 방 단위로 생각해야 한다. Jeju island 안내 독자 모임을 마치고 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0019.html">Jeju island 안내 도메인을 오래 쓰려는 사람의 신뢰 관리 조건</a>
+        <p class="post-item__summary">같은 주제를 다루는 두 블로그가 있다고 하자. 하나는 새 글이 며칠 안에 검색에 자리를 잡고, 다른 하나는 번번이 묻힌다. 글 솜씨 차이로만 설명하기에는 격차가 일정하다. Jeju island 안내</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0020.html">Jeju island 안내 새 글이 검색에 늦게 뜰 때 점검하는 순서</a>
+        <p class="post-item__summary">새 글을 발행하고 나면 무엇을 하는가. 혹시 아무것도 하지 않고 검색에 뜨기만 기다리고 있지는 않은가. 나도 오래 그랬다. Jeju island 안내 글 하나를 공들여 올리고 몇 주 뒤에 검색해 봤</p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <span class="pager__current">1</span>
+      <a class="pager__link" href="posts-2.html">2</a>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
